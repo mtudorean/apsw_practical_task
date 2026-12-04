@@ -40,6 +40,10 @@ function App() {
     setCart([...cart, { id: product.id, qty: 1 }]);
   }
 }
+  const qtyInCart = id => {
+  const line = cart.find(l => l.id === id);
+  return line ? line.qty : 0;
+};
   const count = cart.reduce((sum, l) => sum + l.qty, 0);
   const total = cart.reduce((sum, l) => sum + products.find(p => p.id === l.id).price * l.qty, 0);
   
