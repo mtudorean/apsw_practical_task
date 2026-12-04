@@ -29,6 +29,7 @@ function App() {
   const [page, setPage] = useState('catalog');
   const [cart, setCart] = useState([]);
   const visible = selectProducts(products, filters);
+  
   function addToCart(product) {
   const line = cart.find(l => l.id === product.id);
   const inCart = line ? line.qty : 0;
@@ -39,6 +40,7 @@ function App() {
     setCart([...cart, { id: product.id, qty: 1 }]);
   }
 }
+  const count = cart.reduce((sum, l) => sum + l.qty, 0);
   return <><header><strong>Fila Studio</strong><nav>
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
     <button onClick={() => setPage('cart')}>Coș (0)</button>
