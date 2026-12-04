@@ -27,6 +27,7 @@ function App() {
   const [filters, setFilters] = useState(initial);
   const [detail, setDetail] = useState(null);
   const [page, setPage] = useState('catalog');
+  const [cart, setCart] = useState([]);
   const visible = selectProducts(products, filters);
   function addToCart(product) {
     // Sarcina de implementare a elevului.
