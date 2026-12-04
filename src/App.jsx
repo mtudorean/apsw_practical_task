@@ -41,6 +41,8 @@ function App() {
   }
 }
   const count = cart.reduce((sum, l) => sum + l.qty, 0);
+  const total = cart.reduce((sum, l) => sum + products.find(p => p.id === l.id).price * l.qty, 0);
+  
   return <><header><strong>Fila Studio</strong><nav>
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
     <button onClick={() => setPage('cart')}>Coș ({count})</button>
