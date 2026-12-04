@@ -47,7 +47,20 @@ function App() {
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
     <button onClick={() => setPage('cart')}>Coș ({count})</button>
   </nav></header><main>
-  {page === 'cart' ? <><h1>Coșul meu</h1><p>Coșul este gol.</p></> :
+  {page === 'cart' ? <><h1>Coșul meu</h1>
+  {cart.length === 0 ? <p>Coșul este gol.</p> : <>
+    {cart.map(l => {
+      const p = products.find(x => x.id === l.id);
+      return <article key={l.id}>
+        <h2>{p.name}</h2>
+        <p>Cantitate: {l.qty}</p>
+        <p>Preț unitar: {money(p.price)}</p>
+        <p>Subtotal: {money(p.price * l.qty)}</p>
+      </article>;
+    })}
+    <h2>Total: {money(total)}</h2>
+  </>}
+</> :
     detail ? <><button onClick={() => setDetail(null)}>← Înapoi la catalog</button>
       <h1>{detail.name}</h1><article><div className="art">{detail.icon}</div>
       <p>Cod produs: {products[0].id}</p><p>{detail.category} · Stoc: {detail.stock} buc.</p>
