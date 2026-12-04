@@ -43,7 +43,7 @@ function App() {
   const count = cart.reduce((sum, l) => sum + l.qty, 0);
   return <><header><strong>Fila Studio</strong><nav>
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
-    <button onClick={() => setPage('cart')}>Coș (0)</button>
+    <button onClick={() => setPage('cart')}>Coș ({count})</button>
   </nav></header><main>
   {page === 'cart' ? <><h1>Coșul meu</h1><p>Coșul este gol.</p></> :
     detail ? <><button onClick={() => setDetail(null)}>← Înapoi la catalog</button>
