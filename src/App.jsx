@@ -30,8 +30,15 @@ function App() {
   const [cart, setCart] = useState([]);
   const visible = selectProducts(products, filters);
   function addToCart(product) {
-    // Sarcina de implementare a elevului.
+  const line = cart.find(l => l.id === product.id);
+  const inCart = line ? line.qty : 0;
+  if (inCart >= product.stock) return;
+  if (line) {
+    setCart(cart.map(l => l.id === product.id ? { ...l, qty: l.qty + 1 } : l));
+  } else {
+    setCart([...cart, { id: product.id, qty: 1 }]);
   }
+}
   return <><header><strong>Fila Studio</strong><nav>
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
     <button onClick={() => setPage('cart')}>Coș (0)</button>
