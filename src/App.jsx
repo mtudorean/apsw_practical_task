@@ -69,7 +69,7 @@ function App() {
       <h1>{detail.name}</h1><article><div className="art">{detail.icon}</div>
       <p>Cod produs: {products[0].id}</p><p>{detail.category} · Stoc: {detail.stock} buc.</p>
       <strong>{money(detail.price + 5)}</strong>
-      <button disabled={!detail.stock} onClick={() => addToCart(detail)}>Adaugă în coș</button></article></> :
+      <button disabled={qtyInCart(detail.id) >= detail.stock} onClick={() => addToCart(detail)}>Adaugă în coș</button></article></> :
     <><h1>Papetărie</h1><Filters filters={filters} setFilters={setFilters}/>
       <p aria-live="polite">{products.length} produse găsite</p>
       {!visible.length && <p>Niciun produs pentru selecția curentă.</p>}
@@ -77,7 +77,7 @@ function App() {
         <div className="art" aria-hidden="true">{p.icon}</div><small>{p.category} · {p.id}</small>
         <h2>{p.name}</h2><p>{p.stock ? p.stock + ' buc. în stoc' : 'Stoc epuizat'}</p>
         <strong>{money(p.price)}</strong><div className="actions"><button onClick={() => setDetail(p)}>Detalii</button>
-        <button disabled={!p.stock} onClick={() => addToCart(p)}>Adaugă în coș</button></div>
+        <button disabled={qtyInCart(p.id) >= p.stock} onClick={() => addToCart(p)}>Adaugă în coș</button>
       </article>)}</section></>}
   </main></>;
 }
